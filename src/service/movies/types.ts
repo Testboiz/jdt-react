@@ -27,3 +27,15 @@ export interface MovieDetail {
     genres: Genres[];
 }
 
+export interface ResponseVideo {
+    id: number;
+    results: MovieVideo[];
+}
+
+export interface MovieVideo {
+    id: string;
+    name: string;
+    key: string;
+    site: string;
+    published_at: string;
+}

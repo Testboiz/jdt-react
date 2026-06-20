@@ -1,15 +1,18 @@
 import { useParams, useNavigate } from "react-router";
 import { useMovieDetail } from "@/hooks/movies/useMovieDetail";
+import { useMovieVideo } from "@/hooks/movies/useMovieVideo";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Star, Play, Heart, Loader2, Award } from "lucide-react";
+import { ArrowLeft, Star, Play, Heart, Loader2, Award, X } from "lucide-react";
 import { useState } from "react";
 
 export default function MoviesDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { movieDetail } = useMovieDetail(id || "");
+  const { movieVideo } = useMovieVideo(id || "");
   const [isLiked, setIsLiked] = useState(false);
+  const [showTrailer, setShowTrailer] = useState(false);
 
   if (!movieDetail) {
     return (
@@ -32,6 +35,9 @@ export default function MoviesDetail() {
       : movieDetail.vote_average >= 5
       ? "text-amber-400 bg-amber-500/10 border-amber-500/20"
       : "text-rose-400 bg-rose-500/10 border-rose-500/20";
+
+  // Filter YouTube video from TMDB response, fallback to first results index
+  const trailerVideo = movieVideo?.find(video => video.site.toLowerCase() === "youtube") || movieVideo?.[0];
 
   return (
     <div className="relative min-h-screen bg-[#09090b] text-[#fafafa] overflow-hidden py-12 px-4 md:px-8 flex items-center justify-center">
@@ -80,10 +86,24 @@ export default function MoviesDetail() {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-4">
-                  <Button size="sm" className="bg-lime-500 hover:bg-lime-600 text-black font-semibold gap-2 w-full shadow-lg shadow-lime-500/20">
-                    <Play className="w-4 h-4 fill-current" />
-                    Watch Trailer
-                  </Button>
+                  {trailerVideo ? (
+                    <Button 
+                      onClick={() => setShowTrailer(true)}
+                      size="sm" 
+                      className="bg-lime-500 hover:bg-lime-600 text-black font-semibold gap-2 w-full shadow-lg shadow-lime-500/20 cursor-pointer"
+                    >
+                      <Play className="w-4 h-4 fill-current" />
+                      Watch Trailer
+                    </Button>
+                  ) : (
+                    <Button 
+                      disabled 
+                      size="sm" 
+                      className="bg-[#09090b]/80 text-[#a1a1aa] font-semibold gap-2 w-full border border-white/[0.08]"
+                    >
+                      Trailer Unavailable
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
@@ -146,9 +166,24 @@ export default function MoviesDetail() {
                   <Play className="w-4 h-4 fill-current mr-2" />
                   Watch Movie Now
                 </Button>
-                <Button variant="outline" className="flex-1 border-white/[0.08] hover:bg-white/[0.04] text-[#fafafa] font-semibold h-11 rounded-xl cursor-pointer">
-                  Add to Watchlist
-                </Button>
+                {trailerVideo ? (
+                  <Button
+                    onClick={() => setShowTrailer(true)}
+                    variant="outline"
+                    className="flex-1 border-white/[0.08] hover:bg-white/[0.04] text-black font-semibold h-11 rounded-xl cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <Play className="w-4 h-4 fill-current text-lime-400" />
+                    Watch Trailer
+                  </Button>
+                ) : (
+                  <Button
+                    disabled
+                    variant="outline"
+                    className="flex-1 border-white/[0.08] opacity-50 text-black font-semibold h-11 rounded-xl"
+                  >
+                    Trailer Unavailable
+                  </Button>
+                )}
               </div>
 
             </div>
@@ -156,6 +191,35 @@ export default function MoviesDetail() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Trailer Lightbox Modal */}
+      {showTrailer && trailerVideo && (
+        <div
+          onClick={() => setShowTrailer(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in duration-200 cursor-pointer"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl aspect-video bg-black rounded-2xl border border-white/[0.08] overflow-hidden shadow-2xl"
+          >
+            <Button
+              onClick={() => setShowTrailer(false)}
+              variant="ghost"
+              size="icon"
+              className="absolute top-4 right-4 z-10 rounded-full bg-black/60 hover:bg-black/85 text-white hover:text-rose-400 cursor-pointer transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </Button>
+            <iframe
+              src={`https://www.youtube.com/embed/${trailerVideo.key}?autoplay=1`}
+              title="Movie Trailer"
+              className="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
