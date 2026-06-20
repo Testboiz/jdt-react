@@ -5,6 +5,7 @@ import { MoviePage } from "./pages/movies/movie.tsx";
 import { LoginPage } from "./pages/login/login.tsx";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute.tsx";
 import MoviesDetail from "./pages/movies/:id/moviesDetail.tsx";
+import { TodoPage } from "./pages/Todo/todo.tsx";
 
 export const router = createBrowserRouter([
     {
@@ -21,6 +22,10 @@ export const router = createBrowserRouter([
         {
           path: "/cv",
           element: <CVPage/>
+        },
+        {
+          path: "/todo",
+          element: <TodoPage/>
         },
         {
           path: "/movies",

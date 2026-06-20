@@ -10,6 +10,7 @@ export interface Movie {
     overview: string;
     original_title: string;
     poster_path: string;
+    vote_average?: number;
 }
 
 export interface Genres {
