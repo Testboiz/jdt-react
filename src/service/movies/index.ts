@@ -1,5 +1,5 @@
-import { getPopularMovies } from "./api";
-import type { ResponseData, Movie } from "./types";
+import { getDetail, getPopularMovies } from "./api";
+import type { ResponseData, Movie, MovieDetail } from "./types";
 
-export {getPopularMovies}
-export type {ResponseData, Movie}
+export {getPopularMovies, getDetail}
+export type {ResponseData, Movie, MovieDetail}

@@ -11,3 +11,18 @@ export interface Movie {
     original_title: string;
     poster_path: string;
 }
+
+export interface Genres {
+    name: string;
+}
+
+export interface MovieDetail {
+    id: number;
+    original_title: string;
+    overview: string;
+    poster_path: string;
+    vote_average: number;
+    status: string;
+    genres: Genres[];
+}
+
