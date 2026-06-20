@@ -3,6 +3,7 @@ import { getPopularMovies, type Movie } from "../../service/movies";
 
 export function usePopular(){
     const [popularMovie, setPopularMovie] = useState<Movie[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
     
     async function getPopularMovie() {
         try {
@@ -12,11 +13,13 @@ export function usePopular(){
             }
         } catch (error) {
             console.error(error);
+        } finally {
+            setLoading(false);
         }
     }
     useEffect(() => {
         getPopularMovie();
     }, []);
 
-    return {popularMovie};
+    return {popularMovie, loading};
 }
