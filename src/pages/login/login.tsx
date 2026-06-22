@@ -151,13 +151,13 @@ export function LoginPage() {
                 <label htmlFor="password" className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider block">
                   Password
                 </label>
-                <a
+                {/* <a
                   href="#forgot"
                   onClick={(e) => e.preventDefault()}
                   className="text-xs text-blue-400 hover:text-blue-300 hover:underline transition-colors"
                 >
                   Forgot password?
-                </a>
+                </a> */}
               </div>
               <div className="relative group">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-blue-500 transition-colors" />
@@ -187,7 +187,7 @@ export function LoginPage() {
             </div>
 
             {/* Remember Me Checkbox */}
-            <div className="flex items-center space-x-2 py-1">
+            {/* <div className="flex items-center space-x-2 py-1">
               <input
                 id="rememberMe"
                 type="checkbox"
@@ -200,7 +200,7 @@ export function LoginPage() {
               >
                 Keep me signed in for 30 days
               </label>
-            </div>
+            </div> */}
 
             {/* Submit Button */}
             <Button
@@ -218,14 +218,14 @@ export function LoginPage() {
               )}
             </Button>
 
-            <div className="text-center pt-2">
+            {/* <div className="text-center pt-2">
               <p className="text-xs text-[#a1a1aa]">
                 Don't have an account?{" "}
                 <a href="#register" onClick={(e) => e.preventDefault()} className="text-blue-400 hover:text-blue-300 hover:underline transition-colors font-medium">
                   Create an account
                 </a>
               </p>
-            </div>
+            </div> */}
           </form>
         )}
       </div>
