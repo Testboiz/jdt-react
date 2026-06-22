@@ -16,7 +16,7 @@ export function SearchPage() {
         search(query);
     }, [query]);
 
-    const handleSearchSubmit = (e: React.FormEvent) => {
+    const handleSearchSubmit = (e: React.SubmitEvent) => {
         e.preventDefault();
         if (inputValue.trim()) {
             setSearchParams({ query: inputValue.trim() });

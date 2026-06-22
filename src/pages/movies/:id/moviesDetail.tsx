@@ -161,24 +161,18 @@ export default function MoviesDetail() {
               </div>
 
               {/* Actions Footer */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/[0.08]">
-                <Button className="flex-1 bg-gradient-to-r from-lime-500 to-emerald-500 hover:from-lime-400 hover:to-emerald-400 text-black font-bold h-11 rounded-xl shadow-lg shadow-lime-500/20 cursor-pointer">
-                  <Play className="w-4 h-4 fill-current mr-2" />
-                  Watch Movie Now
-                </Button>
+              <div className="flex flex-col sm:flex-row gap-3 pt-4 ">
                 {trailerVideo ? (
                   <Button
                     onClick={() => setShowTrailer(true)}
-                    variant="outline"
-                    className="flex-1 border-white/[0.08] hover:bg-white/[0.04] text-black font-semibold h-11 rounded-xl cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <Play className="w-4 h-4 fill-current text-lime-400" />
+                    className="bg-lime-500 hover:bg-lime-600 text-black font-semibold gap-2 w-full shadow-lg shadow-lime-500/20 cursor-pointer"
+                    >
+                    <Play className="w-4 h-4 fill-current" />
                     Watch Trailer
                   </Button>
                 ) : (
                   <Button
                     disabled
-                    variant="outline"
                     className="flex-1 border-white/[0.08] opacity-50 text-black font-semibold h-11 rounded-xl"
                   >
                     Trailer Unavailable
